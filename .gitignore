@@ -1,0 +1,26 @@
+# Local Android builds and credentials
+.gradle/
+.idea/
+local.properties
+**/build/
+*.jks
+*.keystore
+*.apk
+*.idsig
+OrbitHUD-kit.zip
+
+# Packaged releases
+!releases/OrbitHUD.apk
+!releases/OrbitHUD-kit.zip
+!releases/OrbitHUD-pi.zip
+
+# Receiver settings and generated files
+.orbit-hud/
+*.key
+*.pem
+*.crt
+display.png
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/

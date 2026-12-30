@@ -1,0 +1,20 @@
+[Unit]
+Description=Orbit HUD LCD and phone receiver for %i
+After=local-fs.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/orbit-hud
+Environment=ORBIT_OPTIONS=
+EnvironmentFile=-/etc/default/orbit-hud
+ExecStart=/usr/bin/python3 -u /opt/orbit-hud/orbit_update.py --service $ORBIT_OPTIONS
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+KillMode=mixed
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
